@@ -666,6 +666,34 @@
   .sky .bubble.b3{left:62%;width:17px;height:17px;animation-delay:-6s;}
   .sky .bubble.b4{left:82%;width:11px;height:11px;animation-delay:-12s;}
   @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.7}100%{transform:translateY(-105vh);opacity:0}}
+
+  .sky .string{position:absolute;left:-2%;right:-2%;bottom:7%;height:1px;background:linear-gradient(90deg,transparent,rgba(232,200,119,.35),transparent);}
+  .sky .string i{position:absolute;top:-4px;width:6px;height:9px;border-radius:50% 50% 45% 45%;background:#ffd9a0;box-shadow:0 0 10px rgba(255,200,120,.85);animation:blink 3.2s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+  .sky .conf{position:absolute;top:-12px;width:6px;height:10px;border-radius:2px;opacity:0;animation:confFall 12s linear infinite;}
+  .sky .conf.c1{left:6%;background:#f3b6c2;animation-delay:-1s;}
+  .sky .conf.c2{left:15%;background:#ffe0a3;animation-delay:-5s;}
+  .sky .conf.c3{left:26%;background:#9fb6ea;animation-delay:-9s;}
+  .sky .conf.c4{left:37%;background:#f3b6c2;animation-delay:-3s;}
+  .sky .conf.c5{left:48%;background:#ffe0a3;animation-delay:-7s;}
+  .sky .conf.c6{left:59%;background:#9fb6ea;animation-delay:-11s;}
+  .sky .conf.c7{left:70%;background:#f3b6c2;animation-delay:-2s;}
+  .sky .conf.c8{left:79%;background:#ffe0a3;animation-delay:-6s;}
+  .sky .conf.c9{left:88%;background:#9fb6ea;animation-delay:-10s;}
+  .sky .conf.c10{left:32%;background:#ffe0a3;animation-delay:-4s;}
+  .sky .conf.c11{left:66%;background:#9fb6ea;animation-delay:-8s;}
+  .sky .conf.c12{left:12%;background:#f3b6c2;animation-delay:-12s;}
+  @keyframes confFall{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:.85}100%{transform:translateY(106vh) translateX(40px) rotate(320deg);opacity:0}}
+  .sky .tw{position:absolute;font-size:11px;color:#ffe9b8;opacity:.7;animation:tw 2.8s ease-in-out infinite;text-shadow:0 0 10px rgba(255,220,150,.8);}
+  @keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+  .sky .tw.t1{left:30%;top:9%;}
+  .sky .tw.t2{left:74%;top:14%;animation-delay:-1s;}
+  .sky .tw.t3{left:46%;top:30%;animation-delay:-2s;}
+  .sky .tw.t4{left:10%;top:56%;animation-delay:-.5s;}
+  .sky .tw.t5{left:88%;top:48%;animation-delay:-1.5s;}
+  .sky .tw.t6{left:56%;top:72%;animation-delay:-2.4s;}
+  .sky .tw.t7{left:20%;top:82%;animation-delay:-.8s;}
+  .sky .tw.t8{left:78%;top:86%;animation-delay:-1.8s;}
 </style>
 </head>
 <body>
@@ -677,6 +705,10 @@
   <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div>
   <div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="petal p9"></div><div class="petal p10"></div>
   <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div>
+  <div class="string"><i style="left:4%"></i><i style="left:12%;animation-delay:-.4s"></i><i style="left:20%;animation-delay:-.8s"></i><i style="left:29%;animation-delay:-1.2s"></i><i style="left:38%;animation-delay:-1.6s"></i><i style="left:47%;animation-delay:-2s"></i><i style="left:56%;animation-delay:-2.4s"></i><i style="left:65%;animation-delay:-2.8s"></i><i style="left:74%;animation-delay:-3.2s"></i><i style="left:83%;animation-delay:-3.6s"></i><i style="left:92%;animation-delay:-4s"></i></div>
+  <div class="conf c1"></div><div class="conf c2"></div><div class="conf c3"></div><div class="conf c4"></div><div class="conf c5"></div><div class="conf c6"></div>
+  <div class="conf c7"></div><div class="conf c8"></div><div class="conf c9"></div><div class="conf c10"></div><div class="conf c11"></div><div class="conf c12"></div>
+  <div class="tw t1">✦</div><div class="tw t2">✦</div><div class="tw t3">✦</div><div class="tw t4">✦</div><div class="tw t5">✦</div><div class="tw t6">✦</div><div class="tw t7">✦</div><div class="tw t8">✦</div>
   <div class="galaxy"></div><div class="starfield"></div>
   <div class="edge e1"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="edge e2"><i></i><i></i><i></i><i></i><i></i></div>
