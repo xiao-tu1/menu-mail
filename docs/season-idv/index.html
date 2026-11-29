@@ -364,10 +364,10 @@
   .cake.out .flameGlow{opacity:0 !important;transition:.4s;}
 
   .wishbar{
-    position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
-    z-index:60;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:.3s;
+    position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    z-index:60;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(86vw,330px);opacity:0;pointer-events:none;transition:.3s;text-align:center;
     background:rgba(18,16,12,.9);border:1px solid rgba(232,200,119,.35);padding:9px 12px;border-radius:4px;
-    color:#e6d8ba;font-size:11px;letter-spacing:.06em;white-space:nowrap;
+    color:#e6d8ba;font-size:11px;letter-spacing:.06em;white-space:normal;padding:12px;border-radius:10px;
   }
   .wishbar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
   .wishbar button{background:rgba(124,43,43,.5);border:1px solid rgba(232,200,119,.4);color:#f3e3c2;font-family:inherit;font-size:11px;padding:5px 9px;border-radius:3px;}
@@ -694,6 +694,15 @@
   .sky .tw.t6{left:56%;top:72%;animation-delay:-2.4s;}
   .sky .tw.t7{left:20%;top:82%;animation-delay:-.8s;}
   .sky .tw.t8{left:78%;top:86%;animation-delay:-1.8s;}
+
+  .wishbar input{background:rgba(255,255,255,.1);border:1px solid rgba(232,200,119,.35);color:#f3e3c2;font-family:inherit;font-size:12px;padding:8px 10px;border-radius:6px;width:100%;outline:none;}
+  .wishbar input::placeholder{color:rgba(243,227,194,.45);}
+  .veil{position:fixed;inset:0;z-index:8;background:#04060a;opacity:0;pointer-events:none;transition:opacity 1.1s ease;}
+  .veil.show{opacity:.45;}
+  .veil.out{opacity:0;}
+  .ring{position:fixed;border:1px solid rgba(255,230,180,.5);border-radius:50%;z-index:9;pointer-events:none;animation:ringUp 1.6s ease-out forwards;}
+  @keyframes ringUp{0%{width:10px;height:10px;opacity:.8}100%{width:120px;height:120px;opacity:0;transform:translateY(-60px)}}
+  body.wishing .cake,body.wishing .cat{opacity:.22;transition:opacity .5s;}
 </style>
 </head>
 <body>
@@ -928,14 +937,17 @@
       <div class="sign-date">2026.12.02</div>
       <div class="stamp2">生日快乐</div>
     </div>
-    <a class="cta" href="../birthday/">去吹蜡烛 →</a>
     <button class="poster-btn" id="posterBtn">保存「19 岁战绩」长图</button>
   </section>
 
   <div class="sheet" id="sheet"><div class="mark"><b>19</b><span>HAPPY BIRTHDAY</span></div></div>
   <canvas id="sand"></canvas>
-  <div class="wishbar" id="wishbar"><span>对着手机吹蜡烛，或点一下火苗</span><button id="wishBlow">吹灭</button></div>
-  <div class="wishdone" id="wishdone"><div class="wc"><div class="wt">愿望已收到</div><p>19 岁的愿望，已经替你收好了。<br>剩下的，交给时间慢慢实现。</p><button id="wishClose">继续</button></div></div>
+  <div class="wishbar" id="wishbar">
+    <input id="wishInput" maxlength="24" placeholder="写一个愿望（可不写）">
+    <span>吹灭蜡烛，或点火苗</span>
+    <button id="wishBlow">吹灭</button>
+  </div>
+  <div class="wishdone" id="wishdone"><div class="wc"><div class="wt">愿望已收到</div><p id="wishText">19 岁的愿望，已经替你收好了。<br>剩下的，交给时间慢慢实现。</p><button id="wishClose">继续</button></div></div>
   <button class="music" id="musicBtn" aria-label="音乐">♪</button>
   <button class="home" id="homeBtn">↑ 封面</button>
 </main>
@@ -957,8 +969,8 @@ const D = {
   age: 19,
   replays: [
     { no: "REPLAY 01", tag: "丝绸获奖", cls: "p1", title: "丝绸之路朗诵大赛", text: "第八届丝路朗诵大会，全国总展演三等奖。", note: "小纸条：稿子改了很多遍，最后几乎背下来了。", img: "assets/silk-trophy.jpg", pos: "", badge: "" },
-    { no: "REPLAY 02", tag: "国庆表演", cls: "p2", title: "国庆汇演", text: "万籁此都寂，唯余钟磬音", note: "小纸条：演出服到现在还留着。", img: "assets/national-day.jpg", pos: "", badge: "国庆汇演" },
-    { no: "REPLAY 03", tag: "英语第一", cls: "p3", title: "英语竞赛", text: "英语某赛第一！！！", note: "小纸条：综合得分 96.29，学校排名第 1 / 83 人。", img: "assets/english-first.jpg", pos: "", badge: "" }
+    { no: "REPLAY 02", tag: "国庆表演", cls: "p2", title: "国庆汇演", text: "万籁此都寂，唯余钟磬音", note: "小纸条：演出服到现在还留着。", img: "", pos: "", badge: "" },
+    { no: "REPLAY 03", tag: "英语第一", cls: "p3", title: "英语竞赛", text: "英语某赛第一！！！", note: "小纸条：综合得分 96.29，学校排名第 1 / 83 人。", img: "", pos: "", badge: "" }
   ],
   stars: [
     { icon: "star", title: "元气担当", desc: "把日子过得热气腾腾" },
@@ -1248,7 +1260,15 @@ function blowOut(){
   cake.classList.add("out");
   document.body.classList.remove("wishing");
   document.getElementById("wishbar").classList.remove("show");
+  const w = (document.getElementById("wishInput").value || "").trim();
+  document.getElementById("wishText").innerHTML = w
+    ? "「" + w + "」<br>19 岁的愿望，已经替你收好了。"
+    : "19 岁的愿望，已经替你收好了。<br>剩下的，交给时间慢慢实现。";
   for (let i = 0; i < 8; i++) smoke();
+  for (let i = 0; i < 3; i++) setTimeout(ring, i * 180);
+  const veil = document.getElementById("veil");
+  veil.classList.add("show");
+  setTimeout(() => veil.classList.remove("show"), 1500);
   confetti();
   birthdayTune();
   setTimeout(() => document.getElementById("wishdone").classList.add("show"), 650);
@@ -1258,6 +1278,14 @@ function relight(){
   document.getElementById("cake").classList.remove("out");
   document.getElementById("wishdone").classList.remove("show");
   toast("蜡烛又亮啦");
+}
+function ring(){
+  const d = document.createElement("div");
+  d.className = "ring";
+  d.style.left = (window.innerWidth * 0.78 - 5) + "px";
+  d.style.top = (window.innerHeight - 300) + "px";
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1700);
 }
 function smoke(){
   const d = document.createElement("div");
@@ -1400,9 +1428,7 @@ async function makePoster(){
 
   // 三张照片
   const photos = [
-    ["assets/silk-trophy.jpg", "丝绸获奖"],
-    ["assets/national-day.jpg", "国庆表演"],
-    ["assets/english-first.jpg", "英语第一"]
+    ["assets/silk-trophy.jpg", "丝绸获奖"]
   ];
   let y = 540;
   for (const [src, label] of photos){
@@ -1423,6 +1449,15 @@ async function makePoster(){
     }catch(e){ y += 40; }
   }
 
+  // 高光文字（不放个人照片）
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#e6d8ba";
+  ctx.font = "28px 'Microsoft YaHei', sans-serif";
+  ["丝绸之路朗诵大赛 · 全国总展演三等奖",
+   "国庆汇演 · 万籁此都寂，唯余钟磬音",
+   "英语竞赛 · 学校第 1 / 83 人",
+   "好人好事 ∞ · 一直被记得"].forEach((t, i) => ctx.fillText(t, 90, 1080 + i * 72));
+
   // 祝福
   ctx.textAlign = "center";
   ctx.fillStyle = "#e6d8ba";
@@ -1433,10 +1468,13 @@ async function makePoster(){
     "蛋糕多吃一块，烦恼少想一件，",
     "好运多来一点。生日快乐，不止今天。"
   ];
-  lines.forEach((t, i) => ctx.fillText(t, W/2, 2000 + i * 52));
+  lines.forEach((t, i) => ctx.fillText(t, W/2, 1560 + i * 52));
   ctx.fillStyle = "#9c8b6a";
   ctx.font = "22px 'Microsoft YaHei', sans-serif";
-  ctx.fillText("—— 小了白了兔", W/2, 2240);
+  ctx.fillText("—— 小了白了兔", W/2, 1900);
+  ctx.fillStyle = "#e8c877";
+  ctx.font = "34px Georgia, serif";
+  ctx.fillText("HAPPY BIRTHDAY", W/2, 2080);
 
   c.toBlob((blob) => {
     const a = document.createElement("a");
@@ -1449,7 +1487,7 @@ async function makePoster(){
 document.getElementById("posterBtn").addEventListener("click", makePoster);
 
 /* 预加载 */
-["assets/silk-trophy.jpg", "assets/national-day.jpg", "assets/english-first.jpg", "assets/bajiao.png"].forEach(src => {
+["assets/silk-trophy.jpg", "assets/bajiao.png"].forEach(src => {
   const i = new Image(); i.src = src;
 });
 
@@ -1501,5 +1539,6 @@ document.getElementById("posterBtn").addEventListener("click", makePoster);
   });
 })();
 </script>
+<div class="veil" id="veil"></div>
 </body>
 </html>
