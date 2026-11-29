@@ -587,13 +587,65 @@
   .sky .balloon4{width:34px;height:44px;right:8%;top:22%;background:radial-gradient(circle at 34% 28%,#ffe9b8,#c99a4a 70%);animation-delay:-2s;}
   .sky .moon3{position:absolute;right:-30px;top:36%;width:90px;height:90px;border-radius:50%;
     box-shadow:inset -26px -14px 0 0 rgba(255,238,200,.55);filter:blur(.4px);opacity:.55;transform:rotate(-18deg);}
+
+  .sky .galaxy{position:absolute;left:-20%;top:34%;width:140%;height:190px;transform:rotate(-16deg);
+    background:linear-gradient(90deg,transparent,rgba(150,160,255,.20) 25%,rgba(255,200,220,.14) 55%,rgba(150,220,255,.16) 78%,transparent);
+    filter:blur(34px);opacity:.7;}
+  .sky .starfield{position:absolute;inset:0;opacity:.85;animation:tw 5.5s ease-in-out infinite;
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 14%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 18% 38%,#ffe9b8,transparent),
+      radial-gradient(1.8px 1.8px at 27% 9%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 36% 26%,#cfe0ff,transparent),
+      radial-gradient(1.5px 1.5px at 44% 52%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 53% 18%,#ffe9b8,transparent),
+      radial-gradient(1.7px 1.7px at 62% 40%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 71% 12%,#cfe0ff,transparent),
+      radial-gradient(1.5px 1.5px at 79% 33%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 88% 22%,#ffe9b8,transparent),
+      radial-gradient(1.6px 1.6px at 94% 48%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 12% 68%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 23% 82%,#ffe9b8,transparent),
+      radial-gradient(1.2px 1.2px at 34% 72%,#cfe0ff,transparent),
+      radial-gradient(1.6px 1.6px at 47% 88%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 58% 66%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 69% 84%,#ffe9b8,transparent),
+      radial-gradient(1.2px 1.2px at 81% 70%,#cfe0ff,transparent),
+      radial-gradient(1.6px 1.6px at 91% 86%,#fff,transparent);
+  }
+  .sky .edge{position:absolute;top:0;bottom:0;width:1px;background:rgba(232,200,119,.20);}
+  .sky .edge.e1{left:10px;}
+  .sky .edge.e2{right:10px;}
+  .sky .edge i{position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:#ffe6a8;
+    box-shadow:0 0 10px rgba(255,220,150,.9);animation:bulb 2.8s ease-in-out infinite;}
+  .sky .edge i:nth-child(1){top:12%}
+  .sky .edge i:nth-child(2){top:30%;animation-delay:-.5s}
+  .sky .edge i:nth-child(3){top:48%;animation-delay:-1s}
+  .sky .edge i:nth-child(4){top:66%;animation-delay:-1.5s}
+  .sky .edge i:nth-child(5){top:84%;animation-delay:-2s}
+  @keyframes bulb{0%,100%{opacity:.35}50%{opacity:1}}
+  .sky .plane{position:absolute;width:0;height:0;border-left:16px solid rgba(245,232,205,.85);
+    border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));
+    animation:fly 20s linear infinite;opacity:.75;}
+  .sky .plane.p1{left:-30px;top:26%;animation-delay:-2s;}
+  .sky .plane.p2{left:-30px;top:62%;animation-delay:-11s;transform:scale(.75);}
+  @keyframes fly{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(55vw,-30px) rotate(2deg)}100%{transform:translate(115vw,10px) rotate(-4deg)}}
+  .sky .fish{position:absolute;font-size:15px;opacity:.5;animation:swim 22s linear infinite;filter:drop-shadow(0 0 8px rgba(120,180,220,.6));}
+  .sky .fish.f1{left:-30px;bottom:28%;animation-delay:-4s;}
+  .sky .fish.f2{left:-30px;bottom:12%;animation-delay:-14s;font-size:11px;}
+  @keyframes swim{0%{transform:translateX(0) scaleX(1)}50%{transform:translateX(58vw) translateY(-16px) scaleX(1)}100%{transform:translateX(118vw) scaleX(1)}}
 </style>
 </head>
 <body>
 <div class="sky">
   <div class="moon"></div>
   <div class="halo"></div>
-  <div class="tint"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="orn o1">✦</div><div class="orn o2">✦</div><div class="orn o3">✦</div><div class="orn o4">✦</div>
+  <div class="tint"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="galaxy"></div><div class="starfield"></div>
+  <div class="edge e1"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="edge e2"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="plane p1"></div><div class="plane p2"></div>
+  <div class="fish f1">🐟</div><div class="fish f2">🐟</div>
+  <div class="orn o1">✦</div><div class="orn o2">✦</div><div class="orn o3">✦</div><div class="orn o4">✦</div>
   <div class="orn o5">✦</div><div class="orn o6">✦</div><div class="orn o7">✦</div><div class="orn o8">✦</div>
   <div class="balloon3"></div><div class="balloon4"></div><div class="moon3"></div>
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
