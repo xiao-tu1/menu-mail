@@ -73,7 +73,7 @@
     display:none;flex-direction:column;justify-content:center;
   }
   section.active{display:flex;}
-  section.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;}
+  section.in{animation:none;opacity:1;}
   @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
   .small{font-size:10px;letter-spacing:.4em;color:#8d7c5d;text-transform:uppercase;}
@@ -634,13 +634,50 @@
   .sky .fish.f1{left:-30px;bottom:28%;animation-delay:-4s;}
   .sky .fish.f2{left:-30px;bottom:12%;animation-delay:-14s;font-size:11px;}
   @keyframes swim{0%{transform:translateX(0) scaleX(1)}50%{transform:translateX(58vw) translateY(-16px) scaleX(1)}100%{transform:translateX(118vw) scaleX(1)}}
+
+  .sky .bfly{position:absolute;font-size:14px;opacity:.75;animation:flit 18s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(200,180,255,.5));}
+  .sky .bfly.b1{left:12%;top:18%;animation-delay:-2s;}
+  .sky .bfly.b2{right:14%;top:38%;animation-delay:-8s;font-size:11px;}
+  .sky .bfly.b3{left:6%;bottom:24%;animation-delay:-13s;font-size:12px;}
+  @keyframes flit{0%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(26px,-18px) rotate(6deg)}50%{transform:translate(52px,6px) rotate(-4deg)}75%{transform:translate(24px,20px) rotate(8deg)}100%{transform:translate(0,0) rotate(-8deg)}}
+  .sky .rabbit{position:absolute;font-size:20px;opacity:.55;animation:peek 5s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,220,200,.35));}
+  .sky .rabbit.r1{right:6%;bottom:20%;}
+  .sky .rabbit.r2{left:8%;top:12%;font-size:16px;animation-delay:-2.5s;}
+  @keyframes peek{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .sky .petal{position:absolute;top:-20px;width:7px;height:9px;border-radius:60% 40% 55% 45%;
+    background:rgba(255,190,205,.55);animation:fall 13s linear infinite;opacity:0;}
+  .sky .petal:nth-child(odd){background:rgba(255,225,170,.5);}
+  .sky .petal.p1{left:8%;animation-delay:-1s;}
+  .sky .petal.p2{left:18%;animation-delay:-6s;}
+  .sky .petal.p3{left:29%;animation-delay:-3s;}
+  .sky .petal.p4{left:41%;animation-delay:-9s;}
+  .sky .petal.p5{left:53%;animation-delay:-5s;}
+  .sky .petal.p6{left:64%;animation-delay:-11s;}
+  .sky .petal.p7{left:74%;animation-delay:-2s;}
+  .sky .petal.p8{left:85%;animation-delay:-8s;}
+  .sky .petal.p9{left:92%;animation-delay:-4s;}
+  .sky .petal.p10{left:36%;animation-delay:-12s;}
+  @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translateY(108vh) translateX(30px) rotate(220deg);opacity:0}}
+  .sky .bubble{position:absolute;bottom:-30px;border-radius:50%;border:1px solid rgba(200,230,255,.45);
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),rgba(255,255,255,.02) 70%);
+    animation:rise 17s linear infinite;opacity:0;}
+  .sky .bubble.b1{left:16%;width:14px;height:14px;animation-delay:-3s;}
+  .sky .bubble.b2{left:38%;width:9px;height:9px;animation-delay:-9s;}
+  .sky .bubble.b3{left:62%;width:17px;height:17px;animation-delay:-6s;}
+  .sky .bubble.b4{left:82%;width:11px;height:11px;animation-delay:-12s;}
+  @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.7}100%{transform:translateY(-105vh);opacity:0}}
 </style>
 </head>
 <body>
 <div class="sky">
   <div class="moon"></div>
   <div class="halo"></div>
-  <div class="tint"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="galaxy"></div><div class="starfield"></div>
+  <div class="tint"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="bfly b1">🦋</div><div class="bfly b2">🦋</div><div class="bfly b3">🦋</div>
+  <div class="rabbit r1">🐰</div><div class="rabbit r2">🐰</div>
+  <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div>
+  <div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div><div class="petal p9"></div><div class="petal p10"></div>
+  <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div>
+  <div class="galaxy"></div><div class="starfield"></div>
   <div class="edge e1"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="edge e2"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="plane p1"></div><div class="plane p2"></div>
