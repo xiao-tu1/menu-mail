@@ -548,13 +548,59 @@
   @keyframes fall{to{transform:translateY(108vh)}}
   .rec-note{font-size:10px;color:#7a5a3a;text-align:center;margin:8px 0 14px;
     font-family:"YouYuan","Microsoft YaHei",sans-serif;letter-spacing:.06em;}
+
+  .sky .cloud{position:absolute;border-radius:50%;filter:blur(26px);opacity:.28;background:radial-gradient(circle,rgba(150,180,255,.5),transparent 70%);}
+  .sky .cloud.c1{width:280px;height:90px;left:-60px;top:22%;}
+  .sky .cloud.c2{width:320px;height:110px;right:-90px;top:52%;}
+  .sky .cloud.c3{width:240px;height:80px;left:20%;bottom:18%;}
+  .sky .lantern{position:absolute;width:16px;height:22px;border-radius:50% 50% 42% 42%;
+    background:linear-gradient(180deg,#ffe2a8,#e08a3c 70%,#b45f22);
+    box-shadow:0 0 18px rgba(255,180,90,.65);opacity:.8;animation:lan 16s linear infinite;}
+  .sky .lantern.l1{left:14%;bottom:-40px;animation-delay:0s;}
+  .sky .lantern.l2{left:78%;bottom:-40px;animation-delay:-6s;transform:scale(.8);}
+  .sky .lantern.l3{left:46%;bottom:-40px;animation-delay:-11s;transform:scale(1.15);}
+  @keyframes lan{0%{transform:translateY(0) scale(.9);opacity:0}12%{opacity:.85}100%{transform:translateY(-115vh) scale(1.05);opacity:0}}
+  .sky .heart{position:absolute;color:rgba(255,190,190,.4);font-size:12px;animation:heartUp 14s linear infinite;opacity:0;}
+  .sky .heart.h1{left:8%;bottom:-20px;animation-delay:-2s;}
+  .sky .heart.h2{left:30%;bottom:-20px;animation-delay:-7s;font-size:9px;}
+  .sky .heart.h3{left:58%;bottom:-20px;animation-delay:-11s;font-size:14px;}
+  .sky .heart.h4{left:86%;bottom:-20px;animation-delay:-4s;font-size:10px;}
+  @keyframes heartUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-105vh) rotate(30deg);opacity:0}}
+  .sky .fw{position:absolute;width:3px;height:3px;border-radius:50%;background:transparent;opacity:0;animation:fw 7s ease-out infinite;}
+  .sky .fw.f1{left:22%;top:18%;animation-delay:-1s;
+    box-shadow:0 -30px 0 1px #ffe6a8,21px -21px 0 1px #ffd0d0,30px 0 0 1px #cfe0ff,21px 21px 0 1px #ffe6a8,0 30px 0 1px #ffd0d0,-21px 21px 0 1px #cfe0ff,-30px 0 0 1px #ffe6a8,-21px -21px 0 1px #ffd0d0;}
+  .sky .fw.f2{right:18%;top:30%;animation-delay:-4s;
+    box-shadow:0 -26px 0 1px #ffe6a8,18px -18px 0 1px #cfe0ff,26px 0 0 1px #ffd0d0,18px 18px 0 1px #ffe6a8,0 26px 0 1px #cfe0ff,-18px 18px 0 1px #ffd0d0,-26px 0 0 1px #ffe6a8,-18px -18px 0 1px #ffd0d0;}
+  @keyframes fw{0%,72%{transform:scale(.2);opacity:0}78%{transform:scale(.9);opacity:.9}88%{transform:scale(1.25);opacity:.5}100%{transform:scale(1.4);opacity:0}}
+
+  .sky .orn{position:absolute;color:#f0d79a;opacity:.72;text-shadow:0 0 14px rgba(232,200,119,.9);animation:tw 4.2s ease-in-out infinite;}
+  .sky .orn.o1{left:6%;top:13%;font-size:18px;}
+  .sky .orn.o2{right:5%;top:9%;font-size:13px;animation-delay:-1.2s;}
+  .sky .orn.o3{left:3%;top:52%;font-size:12px;animation-delay:-2s;}
+  .sky .orn.o4{right:4%;top:46%;font-size:16px;animation-delay:-.6s;}
+  .sky .orn.o5{left:12%;bottom:30%;font-size:14px;animation-delay:-3s;}
+  .sky .orn.o6{right:10%;bottom:34%;font-size:11px;animation-delay:-1.8s;}
+  .sky .orn.o7{left:46%;top:7%;font-size:15px;animation-delay:-2.6s;}
+  .sky .orn.o8{right:28%;bottom:16%;font-size:12px;animation-delay:-.9s;}
+  .sky .balloon3,.sky .balloon4{position:absolute;border-radius:50% 50% 46% 46%;box-shadow:inset -6px -8px 14px rgba(0,0,0,.25);animation:floaty 6s ease-in-out infinite;}
+  .sky .balloon3{width:44px;height:56px;left:5%;bottom:16%;background:radial-gradient(circle at 34% 28%,#ffd3dd,#c98b8b 70%);}
+  .sky .balloon4{width:34px;height:44px;right:8%;top:22%;background:radial-gradient(circle at 34% 28%,#ffe9b8,#c99a4a 70%);animation-delay:-2s;}
+  .sky .moon3{position:absolute;right:-30px;top:36%;width:90px;height:90px;border-radius:50%;
+    box-shadow:inset -26px -14px 0 0 rgba(255,238,200,.55);filter:blur(.4px);opacity:.55;transform:rotate(-18deg);}
 </style>
 </head>
 <body>
 <div class="sky">
   <div class="moon"></div>
   <div class="halo"></div>
-  <div class="tint"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="shoot"></div>
+  <div class="tint"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="orn o1">✦</div><div class="orn o2">✦</div><div class="orn o3">✦</div><div class="orn o4">✦</div>
+  <div class="orn o5">✦</div><div class="orn o6">✦</div><div class="orn o7">✦</div><div class="orn o8">✦</div>
+  <div class="balloon3"></div><div class="balloon4"></div><div class="moon3"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="lantern l1"></div><div class="lantern l2"></div><div class="lantern l3"></div>
+  <div class="heart h1">♥</div><div class="heart h2">♥</div><div class="heart h3">♥</div><div class="heart h4">♥</div>
+  <div class="fw f1"></div><div class="fw f2"></div>
+  <div class="shoot"></div>
   <div class="nebula"></div><div class="stars"></div>
   <div class="deco">
     <i class="pl p1"></i><i class="pl p2"></i><i class="pl p3"></i>
