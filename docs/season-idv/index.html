@@ -66,13 +66,14 @@
   }
 
   html,body{height:100%;overflow:hidden;}
-  main{position:fixed;inset:0;z-index:2;max-width:430px;margin:0 auto;overflow:hidden;}
+  main{position:fixed;inset:0;z-index:2;max-width:430px;margin:0 auto;overflow:hidden;height:100vh;height:100dvh;}
   section{
     position:absolute;inset:0;height:100%;min-height:0;
     padding:60px 24px calc(44px + env(safe-area-inset-bottom));
-    display:none;flex-direction:column;justify-content:center;
+    display:none;flex-direction:column;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
   }
   section.active{display:flex;}
+section::-webkit-scrollbar{display:none;}
   section.in{animation:none;opacity:1;}
   @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
@@ -272,7 +273,7 @@
 
   /* ===== 生日背景：19 / 蛋糕 / 蓝莓 / 小猫 ===== */
   .bday{
-    position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(1200px 700px at 50% -12%, #263861 0%, #141d38 42%, #080b18 78%, #05060d 100%);
+    position:fixed;inset:0;z-index:0;overflow:hidden;height:100vh;height:100dvh;background:radial-gradient(1200px 700px at 50% -12%, #263861 0%, #141d38 42%, #080b18 78%, #05060d 100%);
     background:transparent;
   }
   .bday::after{
@@ -703,6 +704,22 @@
   .ring{position:fixed;border:1px solid rgba(255,230,180,.5);border-radius:50%;z-index:9;pointer-events:none;animation:ringUp 1.6s ease-out forwards;}
   @keyframes ringUp{0%{width:10px;height:10px;opacity:.8}100%{width:120px;height:120px;opacity:0;transform:translateY(-60px)}}
   body.wishing .cake,body.wishing .cat{opacity:.22;transition:opacity .5s;}
+  @media (max-height:720px){
+    section{padding-top:34px;padding-bottom:28px;}
+    .big-s{font-size:68px;}
+    .cover h1{font-size:19px;}
+    .record{padding:14px 12px;}
+    .letter{padding:16px 14px;}
+    .cake{width:180px;}
+    .cat{width:112px;}
+  }
+  @media (max-height:780px){
+    .cake{width:170px;bottom:14px;}
+    .cat{width:104px;bottom:13%;}
+    .b19{font-size:190px;}
+    .seal{margin-top:10px;}
+    .cover .gift{margin-top:10px;}
+  }
 </style>
 </head>
 <body>
@@ -1118,7 +1135,25 @@ function setActive(i){
   const hb = document.getElementById("homeBtn");
   if (hb) hb.classList.toggle("show", i > 0);
 }
+
+function fitSections(){
+  const m=document.querySelector("main");
+  const vh=m.clientHeight;
+  sections.forEach(sec=>{
+    sec.style.transform="";
+    if(!sec.classList.contains("active")) return;
+    const h=sec.scrollHeight;
+    if(h>vh+4){
+      const k=Math.max(.58, vh/h);
+      sec.style.transform="scale("+k+")";
+      sec.style.transformOrigin="50% 50%";
+    }
+  });
+}
+
 setActive(0);
+fitSections();
+addEventListener("resize", fitSections);
 
 function go(n){
   if (busy || n < 0 || n >= sections.length || n === cur) return;
@@ -1149,6 +1184,12 @@ function go(n){
 
 addEventListener("wheel", (e) => {
   if (Math.abs(e.deltaY) < 18) return;
+  const sec = sections[cur];
+  if (sec.scrollHeight > sec.clientHeight + 2){
+    const atTop = sec.scrollTop <= 1;
+    const atBottom = sec.scrollTop + sec.clientHeight >= sec.scrollHeight - 2;
+    if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+  }
   go(cur + (e.deltaY > 0 ? 1 : -1));
 }, { passive: true });
 
@@ -1156,8 +1197,11 @@ let touchY = 0;
 addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
 addEventListener("touchend", (e) => {
   const dy = e.changedTouches[0].clientY - touchY;
-  if (dy < -42) go(cur + 1);
-  else if (dy > 42) go(cur - 1);
+  const sec = sections[cur];
+  const atTop = sec.scrollTop <= 1;
+  const atBottom = sec.scrollTop + sec.clientHeight >= sec.scrollHeight - 2;
+  if (dy < -42 && atBottom) go(cur + 1);
+  else if (dy > 42 && atTop) go(cur - 1);
 }, { passive: true });
 
 addEventListener("keydown", (e) => {
