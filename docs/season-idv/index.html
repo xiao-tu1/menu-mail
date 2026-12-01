@@ -158,10 +158,25 @@
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;}
   .confetti i{position:absolute;width:8px;height:12px;top:-14px;border-radius:2px;animation:fall 2.6s linear forwards;}
   @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2;}}
+
+  .bg::before{content:"";position:absolute;inset:-10%;
+    background:
+      radial-gradient(55% 38% at 18% 8%, rgba(46,110,120,.55), transparent 70%),
+      radial-gradient(46% 32% at 82% 14%, rgba(90,60,150,.45), transparent 70%),
+      radial-gradient(50% 36% at 55% 68%, rgba(40,110,95,.28), transparent 70%),
+      radial-gradient(40% 30% at 88% 78%, rgba(176,120,60,.18), transparent 70%);
+    filter:blur(26px);}
+  .moon{position:fixed;right:8%;top:6%;width:62px;height:62px;border-radius:50%;z-index:-1;
+    background:radial-gradient(circle at 35% 32%,#f8ecc9,#d8bd85 70%,#b9985c);
+    box-shadow:0 0 46px rgba(232,200,119,.35);}
+  .moon::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+    background:radial-gradient(circle at 22% 18%, rgba(8,11,24,.95) 0 46%, transparent 47%);}
+  .hl img{aspect-ratio:16/10;object-fit:cover;}
 </style>
 </head>
 <body id="top">
 <div class="bg"></div>
+<div class="moon"></div>
 
 <div class="hero">
   <div class="small">HAPPY BIRTHDAY</div>
@@ -219,12 +234,14 @@
 
     <div class="hl">
       <div class="cap">REPLAY 02 · 国庆表演</div>
+      <img src="assets/national-day.jpg" alt="国庆汇演">
       <h3>国庆汇演</h3>
       <p>万籁此都寂，唯余钟磬音。</p>
     </div>
 
     <div class="hl">
       <div class="cap">REPLAY 03 · 英语第一</div>
+      <img src="assets/english-first.jpg" alt="英语竞赛成绩">
       <h3>英语竞赛</h3>
       <p>英语某赛第一！！！综合得分 96.29，学校第 1 / 83 人。</p>
     </div>
